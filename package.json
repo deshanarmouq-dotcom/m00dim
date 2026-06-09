@@ -1,0 +1,20 @@
+{
+  "name": "moodim",
+  "version": "1.0.0",
+  "description": "Moodim — Ruh Hâlin. Filmin. A mood-based movie discovery platform.",
+  "scripts": {
+    "dev": "node server.js",
+    "build": "echo 'No build step required'"
+  },
+  "keywords": [
+    "movie",
+    "discovery",
+    "mood-based",
+    "criterion",
+    "retro",
+    "vintage",
+    "tmdb"
+  ],
+  "author": "Moodim Team",
+  "license": "ISC"
+}

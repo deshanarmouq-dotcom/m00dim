@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api-tmdb/:path*",
+      "destination": "https://api.themoviedb.org/:path*"
+    },
+    {
+      "source": "/image-tmdb/:path*",
+      "destination": "https://image.tmdb.org/t/p/:path*"
+    }
+  ]
+}

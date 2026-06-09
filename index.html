@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moodim — Hissettiğin Gibi İzle | Retro-Cinematic Movie Discovery</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Ruh Hâlin. Filmin. Moodim, karar yorgunluğunu ortadan kaldırarak duygusal durumunuza veya sevdiğiniz filmlere göre en uygun sinema eserlerini keşfetmenizi sağlar.">
+    <meta name="keywords" content="Moodim, film keşif, mood-based movies, film önerileri, sinema, ruh haline göre film, film tavsiyeleri">
+    <meta name="author" content="Moodim Cinema Archives">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://moodim.co/">
+    <meta property="og:title" content="Moodim — Hissettiğin Gibi İzle | Retro-Cinematic Movie Discovery">
+    <meta property="og:description" content="Karar yorgunluğuna son. Ruh halinize göre özel kürasyonlar ve analog sinema estetiğiyle yeni filmleri keşfedin.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://moodim.co/">
+    <meta property="twitter:title" content="Moodim — Hissettiğin Gibi İzle | Retro-Cinematic Movie Discovery">
+    <meta property="twitter:description" content="Karar yorgunluğuna son. Ruh halinize göre özel kürasyonlar ve analog sinema estetiğiyle yeni filmleri keşfedin.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1200&auto=format&fit=crop&q=80">
+
+    <!-- Google Fonts: Display Serif & Clean Sans-Serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Global Cinematic Layer Overlays -->
+    <div class="film-grain" id="filmGrain" aria-hidden="true"></div>
+    <div class="film-burn" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="projector-light" id="projectorLight" aria-hidden="true"></div>
+
+    <!-- Floating Dust & Scratch Particles -->
+    <div class="film-dust-layer" id="dustLayer" aria-hidden="true">
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+        <div class="dust-particle"></div>
+    </div>
+
+    <!-- Retro Sticky Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#home" class="logo-link" aria-label="Moodim Home Page">
+                <span class="text-logo">moodim</span>
+            </a>
+            
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-item active" data-en="Home" data-tr="Giriş">Giriş</a></li>
+                    <li><a href="#about" class="nav-item" data-en="Philosophy" data-tr="Felsefe">Felsefe</a></li>
+                    <li><a href="#discover" class="nav-item" data-en="Mood" data-tr="Ruh Hâli">Ruh Hâli</a></li>
+                    <li><a href="#similar" class="nav-item" data-en="Similar Movies" data-tr="Benzer Filmler">Benzer Filmler</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-controls">
+                <!-- Dynamic Language Switcher (TR / EN) -->
+                <button class="control-btn lang-btn" id="langToggle" aria-label="Dili Değiştir / Switch Language" title="Dili Değiştir / Change Language">
+                    <span id="activeLangText" class="active-lang">TR</span>
+                </button>
+
+                <!-- Light / Dark Mode Toggle -->
+                <button class="control-btn theme-btn" id="themeToggle" aria-label="Temayı Değiştir" title="Temayı Değiştir">
+                    <span class="theme-icon-light" style="display:none;">☼</span>
+                    <span class="theme-icon-dark">☽</span>
+                </button>
+
+                <!-- Background Music Controls -->
+                <div class="music-controller">
+                    <button class="control-btn music-btn" id="musicPlayToggle" aria-label="Müzik Çal/Durdur" title="Film Müziği">
+                        <span class="music-icon-play">▶</span>
+                        <span class="music-icon-pause" style="display:none;">⏸</span>
+                    </button>
+                    <div class="volume-control-pop">
+                        <button class="mute-btn" id="musicMuteToggle" aria-label="Sesi Kapat">🔊</button>
+                        <input type="range" id="musicVolumeSlider" min="0" max="1" step="0.05" value="0.2" class="volume-slider">
+                    </div>
+                </div>
+
+
+
+                <!-- TMDb Config Modal Trigger -->
+                <button class="control-btn settings-btn" id="settingsToggle" aria-label="API Ayarları" title="TMDb API Konfigürasyonu">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- SECTION 1: HERO -->
+        <section id="home" class="hero-section scroll-reveal">
+
+            <!-- Cinematic Slideshow Background -->
+            <div class="hero-slideshow" id="heroSlideshow" aria-hidden="true">
+                <div class="slide active" style="background-image: url('bg.jpeg')"></div>
+                <div class="slide" style="background-image: url('bg 2.jpg')"></div>
+                <!-- Cinematic overlay gradient -->
+                <div class="slideshow-overlay"></div>
+            </div>
+
+            <!-- Slideshow dots -->
+            <div class="slideshow-dots" id="slideshowDots" aria-hidden="true">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="hero-content" id="heroContent">
+                <div class="hero-grid-container">
+                    <div class="hero-text-block">
+                        <span class="hero-tagline" data-en="YOUR MOOD. YOUR MOVIE." data-tr="RUH HÂLİN. FİLMİN.">"RUH HÂLİN. FİLMİN."</span>
+                        <h1 class="hero-title" data-en="How do you feel tonight?" data-tr="Bu gece nasıl hissediyorsun?">How do you feel tonight?</h1>
+                        <p class="hero-subtitle" data-en="Discover films through emotion, not endless scrolling." data-tr="Filmleri sonsuz kaydırmayla değil, duygularınızla keşfedin.">Discover films through emotion, not endless scrolling.</p>
+                        <div class="hero-buttons">
+                            <a href="#discover" class="btn btn-primary" data-en="Discover by Mood" data-tr="Ruh Hâline Göre Keşfet">Discover by Mood</a>
+                            <a href="#similar" class="btn btn-secondary" data-en="Find Similar Movies" data-tr="Benzer Film Bul">Find Similar Movies</a>
+                        </div>
+                    </div>
+                    
+                    <div class="hero-featured-block">
+                        <div class="featured-card" id="featuredMovieCard">
+                            <span class="featured-badge" id="featuredBadge" data-en="Tonight's Spotlight" data-tr="Bu Gecenin Odağı">Tonight's Spotlight</span>
+                            <div class="featured-card-inner">
+                                <div class="featured-poster-wrap">
+                                    <img id="featuredPoster" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500&auto=format&fit=crop&q=60" alt="Featured Poster" onerror="this.src='https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500&auto=format&fit=crop&q=60'">
+                                </div>
+                                <div class="featured-info">
+                                    <h3 class="featured-title" id="featuredTitle">Movie Title</h3>
+                                    <div class="featured-meta">
+                                        <span class="featured-year" id="featuredYear">N/A</span>
+                                        <span class="featured-genres" id="featuredGenres">Genres</span>
+                                        <span class="featured-rating" id="featuredRating">★ 0.0</span>
+                                    </div>
+                                    <p class="featured-quote" id="featuredQuote">...</p>
+                                    <button class="btn-text" id="featuredViewBtn" data-en="READ ARCHIVE NOTE →" data-tr="ARŞİV NOTUNU OKU →">READ ARCHIVE NOTE →</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="featured-mood-tag" id="featuredMoodTag">
+                            <span class="mood-tag-label" data-en="TONIGHT'S MOOD:" data-tr="BU GECENİN RUH HÂLİ:">TONIGHT'S MOOD:</span>
+                            <span class="mood-tag-value" id="featuredMoodValue">Dreamy</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-footer-label">
+                <span data-en="SCROLL TO ARCHIVE" data-tr="ARŞİVE KAYDIR">SCROLL TO ARCHIVE</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ABOUT -->
+        <section id="about" class="about-section scroll-reveal">
+            <div class="container">
+                <div class="editorial-grid">
+                    <div class="editorial-header">
+                        <span class="section-meta" data-en="NOSTALGIA / PHILOSOPHY" data-tr="NOSTALJİ / FELSEFE">NOSTALGIA / PHILOSOPHY</span>
+                        <h2 class="editorial-title" data-en="The Paradox of Choice in Modern Cinema" data-tr="Modern Sinemada Seçim Paradoksu">The Paradox of Choice in Modern Cinema</h2>
+                    </div>
+                    <div class="editorial-column first-column">
+                        <p class="editorial-lead" data-en="We spend more time browsing digital feeds than experiencing actual storytelling. The modern streaming landscape has transformed cinema from an emotional journey into a choice-fatigued database." data-tr="Dijital akışları taramak için gerçek hikaye anlatımını deneyimlemekten daha fazla zaman harcıyoruz. Modern yayıncılık dünyası, sinemayı duygusal bir yolculuktan ziyade seçim yorgunluğu yaratan bir veritabanına dönüştürdü.">We spend more time browsing digital feeds than experiencing actual storytelling. The modern streaming landscape has transformed cinema from an emotional journey into a choice-fatigued database.</p>
+                        <p data-en="Moodim represents a rejection of the algorithmic feed. We believe that cinema is, at its core, a transfer of emotion. When you sit down to watch a film, your state of mind is the primary lens. A masterpiece in one state might feel tedious in another." data-tr="Moodim, algoritmik akışın reddini temsil eder. Sinemanın, özünde bir duygu aktarımı olduğuna inanıyoruz. Bir film izlemek için oturduğunuzda, ruh haliniz birincil merceğinizdir. Bir durumda başyapıt hissi uyandıran bir film, diğer bir durumda sıkıcı gelebilir.">Moodim represents a rejection of the algorithmic feed. We believe that cinema is, at its core, a transfer of emotion. When you sit down to watch a film, your state of mind is the primary lens. A masterpiece in one state might feel tedious in another.</p>
+                    </div>
+                    <div class="editorial-column second-column">
+                        <h3 class="column-subtitle" data-en="How Moodim Works" data-tr="Moodim Nasıl Çalışır">How Moodim Works</h3>
+                        <ul class="methodology-list">
+                            <li>
+                                <span class="list-num">01.</span>
+                                <div>
+                                    <strong data-en="Read Your Mood" data-tr="Ruh Hâlinizi Okuyun">Read Your Mood</strong>
+                                    <p data-en="Select one of our 8 cinematic moods, from melancholic rain to existential infinity." data-tr="Melankolik yağmurdan varoluşsal sonsuzluğa kadar 8 sinematik ruh halimizden birini seçin.">Select one of our 8 cinematic moods, from melancholic rain to existential infinity.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="list-num">02.</span>
+                                <div>
+                                    <strong data-en="Curated Archive Retrieval" data-tr="Küratörlü Arşiv Erişimi">Curated Archive Retrieval</strong>
+                                    <p data-en="Our engine queries TMDb for real-time ratings and details from a pre-curated collection of 160 masterpiece films." data-tr="Sistemimiz, önceden özenle seçilmiş 160 şaheserden oluşan bir koleksiyon üzerinden TMDb'den gerçek zamanlı puanları ve detayları çeker.">Our engine queries TMDb for real-time ratings and details from a pre-curated collection of 160 masterpiece films.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="list-num">03.</span>
+                                <div>
+                                    <strong data-en="Break Choice Fatigue" data-tr="Seçim Yorgunluğunu Kırın">Break Choice Fatigue</strong>
+                                    <p data-en="Explore editorial reasons for each pick, or let the celluloid reel spin for a random recommendation." data-tr="Her bir seçim için hazırlanan editör notlarını inceleyin veya rastgele bir öneri için selüloit makarayı döndürün.">Explore editorial reasons for each pick, or let the celluloid reel spin for a random recommendation.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DISCOVER BY MOOD -->
+        <section id="discover" class="discover-section scroll-reveal">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-meta" data-en="ARCHIVES" data-tr="ARŞİVLER">ARCHIVES</span>
+                    <h2 class="section-title" data-en="Discover by Mood" data-tr="Ruh Hâline Göre Keşfet">Discover by Mood</h2>
+                    <p class="section-desc" data-en="&ldquo;Watch as you feel.&rdquo; Select a mood below to unlock curated cinematic recommendations." data-tr="&ldquo;Hissettiğin gibi izle.&rdquo; Sinematik önerileri görüntülemek için aşağıdan bir ruh hali seçin.">"Hissettiğin gibi izle." Select a mood below to unlock curated cinematic recommendations.</p>
+                </div>
+
+                <!-- 8 Mood Cards Grid -->
+                <div class="mood-grid" role="tablist" aria-label="Mood Selections">
+                    <!-- Card 1: Dreamy -->
+                    <button class="mood-card" role="tab" aria-selected="false" data-mood="dreamy">
+                        <div class="mood-card-bg bg-dreamy"></div>
+                        <div class="mood-card-content">
+                            <span class="mood-number">01</span>
+                            <div class="mood-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3a9 9 0 1 0 9 9 9.75 9.75 0 0 0-.67-3.41 5.5 5.5 0 0 1-4.92-4.92A9.75 9.75 0 0 0 12 3z"/></svg>
+                            </div>
+                            <h3 class="mood-name" data-en="Dreamy" data-tr="Düşsel">Dreamy</h3>
+                            <span class="mood-meta" data-en="Escape Reality" data-tr="Gerçeklikten Kaçış">Escape Reality</span>
+                        </div>
+                    </button>
+
+                    <!-- Card 2: Melancholic -->
+                    <button class="mood-card" role="tab" aria-selected="false" data-mood="melancholic">
+                        <div class="mood-card-bg bg-melancholic"></div>
+                        <div class="mood-card-content">
+                            <span class="mood-number">02</span>
+                            <div class="mood-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M12 11v2"/></svg>
+                            </div>
+                            <h3 class="mood-name" data-en="Melancholic" data-tr="Melankolik">Melancholic</h3>
+                            <span class="mood-meta" data-en="Beautiful Sorrow" data-tr="Güzel Hüzün">Beautiful Sorrow</span>
+                        </div>
+                    </button>
+
+                    <!-- Card 3: Adrenaline Rush -->
+                    <button class="mood-card" role="tab" aria-selected="false" data-mood="adrenaline">
+                        <div class="mood-card-bg bg-adrenaline"></div>
+                        <div class="mood-card-content">
+                            <span class="mood-number">03</span>
+                            <div class="mood-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                            </div>
+                            <h3 class="mood-name" data-en="Adrenaline" data-tr="Adrenalin">Adrenaline</h3>
+                            <span class="mood-meta" data-en="Kinetic Pulse" data-tr="Kinetik Nabız">Kinetic Pulse</span>
+                        </div>
+                    </button>
+
+                    <!-- Card 4: Existential -->
+                    <button class="mood-card" role="tab" aria-selected="false" data-mood="existential">
+                        <div class="mood-card-bg bg-existential"></div>
+                        <div class="mood-card-content">
+                            <span class="mood-number">04</span>
+                            <div class="mood-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+                            </div>
+                            <h3 class="mood-name" data-en="Existential" data-tr="Varoluşsal">Existential</h3>
+                            <span class="mood-meta" data-en="Cosmic Meaning" data-tr="Kozmik Anlam">Cosmic Meaning</span>
+                        </div>
+                    </button>
+
+                    <!-- Card 5: Dark & Twisted -->
+                    <button class="mood-card" role="tab" aria-selected="false" data-mood="dark">
+                        <div class="mood-card-bg bg-dark"></div>
+                        <div class="mood-card-content">
+                            <span class="mood-number">05</span>
+                            <div class="mood-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                            </div>
+                            <h3 class="mood-name" data-en="Dark & Twisted" data-tr="Karanlık ve Sıradışı">Dark & Twisted</h3>
+                            <span class="mood-meta" data-en="Psychological Shadows" data-tr="Psikolojik Gölgeler">Psychological Shadows</span>
+                        </div>
+                    </button>
+
+                    <!-- Card 6: Nostalgic -->
+                    <button class="mood-card" role="tab" aria-selected="false" data-mood="nostalgic">
+                        <div class="mood-card-bg bg-nostalgic"></div>
+                        <div class="mood-card-content">
+                            <span class="mood-number">06</span>
+                            <div class="mood-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                            </div>
+                            <h3 class="mood-name" data-en="Nostalgic" data-tr="Nostaljik">Nostalgic</h3>
+                            <span class="mood-meta" data-en="Celluloid Memories" data-tr="Selüloit Anılar">Celluloid Memories</span>
+                        </div>
+                    </button>
+
+                    <!-- Card 7: Cozy -->
+                    <button class="mood-card" role="tab" aria-selected="false" data-mood="cozy">
+                        <div class="mood-card-bg bg-cozy"></div>
+                        <div class="mood-card-content">
+                            <span class="mood-number">07</span>
+                            <div class="mood-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 18V6"/><path d="M12 6l-4 4"/><path d="M12 6l4 4"/><path d="M8 18h8"/></svg>
+                            </div>
+                            <h3 class="mood-name" data-en="Cozy" data-tr="Sıcacık">Cozy</h3>
+                            <span class="mood-meta" data-en="Marmalade Comfort" data-tr="Sıcak Konfor">Marmalade Comfort</span>
+                        </div>
+                    </button>
+
+                    <!-- Card 8: Mind-Bending -->
+                    <button class="mood-card" role="tab" aria-selected="false" data-mood="mindbending">
+                        <div class="mood-card-bg bg-mindbending"></div>
+                        <div class="mood-card-content">
+                            <span class="mood-number">08</span>
+                            <div class="mood-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12a10 10 0 0 1 10-10zm0 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm0 3v8"/></svg>
+                            </div>
+                            <h3 class="mood-name" data-en="Mind-Bending" data-tr="Zihin Bükücü">Mind-Bending</h3>
+                            <span class="mood-meta" data-en="Subconscious Puzzle" data-tr="Bilinçaltı Yapbozu">Subconscious Puzzle</span>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Movie Results Wrapper -->
+                <div class="results-wrapper" id="resultsArea" style="display:none;">
+                    <div class="results-bg-overlay" id="resultsBgOverlay"></div>
+                    <div class="results-meta-header">
+                        <span class="active-mood-title" id="activeMoodTitle">Dreamy Archive</span>
+                        <span class="results-count" id="resultsCountLabel" data-en="FILMS FOUND" data-tr="FİLM BULUNDU">FILMS FOUND</span>
+                    </div>
+
+                    <!-- Loader skeleton -->
+                    <div class="movie-loader" id="movieLoader">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+
+                    <!-- Movie Grid -->
+                    <div class="movies-grid" id="moviesGrid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: SPIN THE REEL -->
+        <section id="reel" class="reel-section scroll-reveal">
+            <div class="container">
+                <div class="reel-header">
+                    <span class="section-meta" data-en="MECHANICAL SELECTION" data-tr="MEKANİK SEÇİM">MECHANICAL SELECTION</span>
+                    <h2 class="reel-title" data-en="Spin the Reel" data-tr="Makarayı Döndür">Spin the Reel</h2>
+                    <p class="reel-desc" data-en="Can't decide? Let the projector click. We will randomly spotlight one film from your selected mood." data-tr="Karar veremiyor musunuz? Bırakın projektör tıklasın. Seçtiğiniz ruh halinden rastgele bir filmi ön plana çıkaracağız.">Can't decide? Let the projector click. We will randomly spotlight one film from your selected mood.</p>
+                </div>
+
+                <div class="reel-container">
+                    <!-- Film Strip decoration overlay left/right -->
+                    <div class="decorative-filmstrip-side deco-left"></div>
+                    <div class="decorative-filmstrip-side deco-right"></div>
+                    
+                    <!-- Vintage film strip wrapper -->
+                    <div class="filmstrip-viewport">
+                        <div class="filmstrip-sprocket sprocket-top"></div>
+                        <div class="filmstrip-track" id="filmstripTrack">
+                            <!-- Populated dynamically with poster snippets -->
+                        </div>
+                        <div class="filmstrip-sprocket sprocket-bottom"></div>
+                        <!-- Central framing indicator -->
+                        <div class="filmstrip-focus-bracket"></div>
+                    </div>
+
+                    <!-- Large mechanical button -->
+                    <button class="spin-btn" id="spinBtn" aria-label="Spin the reel to select a random movie">
+                        <span class="spin-btn-label" data-en="SPIN THE REEL" data-tr="MAKARAYI DÖNDÜR">SPIN THE REEL</span>
+                        <span class="spin-btn-sub" data-en="Click to engage 35mm projector" data-tr="35mm projektörü çalıştırmak için tıklayın">Click to engage 35mm projector</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: SIMILAR MOVIES -->
+        <section id="similar" class="similar-section scroll-reveal">
+            <div class="container">
+                <div class="editorial-grid">
+                    <div class="editorial-header">
+                        <span class="section-meta" data-en="MATCHMAKING" data-tr="EŞLEŞTİRME">MATCHMAKING</span>
+                        <h2 class="editorial-title" data-en="Find Similar Atmosphere" data-tr="Benzer Atmosfer Bul">Find Similar Atmosphere</h2>
+                        <p class="similar-lead" data-en="Enter a film you already love, and our vintage database will search TMDb to match its exact themes, genre, and aesthetic appeal." data-tr="Zaten sevdiğiniz bir filmi girin; nostaljik veritabanımız aynı temaları, türü ve estetik çekiciliği eşleştirmek için TMDb'de arama yapacaktır.">Enter a film you already love, and our vintage database will search TMDb to match its exact themes, genre, and aesthetic appeal.</p>
+                    </div>
+
+                    <div class="search-column-input">
+                        <div class="search-input-wrapper">
+                            <label for="movieSearchInput" class="visually-hidden">Sevdiğiniz bir filmi yazın</label>
+                            <input type="text" id="movieSearchInput" placeholder="What movie do you love?" data-placeholder-en="What movie do you love?" data-placeholder-tr="Hangi filmi seviyorsunuz?" autocomplete="off">
+                            <button id="clearSearchBtn" aria-label="Aramayı temizle" style="display:none;">&times;</button>
+                            <div class="search-suggest" id="searchSuggest" style="display:none;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Similar Movies Results -->
+                <div class="similar-results-wrapper" id="similarResultsArea" style="display:none;">
+                    <div class="results-meta-header">
+                        <span class="active-mood-title" id="searchedMovieTitle">Matches for Interstellar</span>
+                        <span class="results-count" id="similarCountLabel" data-en="ATMOSPHERIC RECOMMENDATIONS" data-tr="ATMOSFERİK ÖNERİLER">ATMOSPHERIC RECOMMENDATIONS</span>
+                    </div>
+
+                    <!-- Similar loader -->
+                    <div class="movie-loader" id="similarLoader" style="display:none;">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+
+                    <!-- Similar Results Grid -->
+                    <div class="movies-grid" id="similarMoviesGrid"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Rich Projector Spotlight Modal (Spin result / Click result) -->
+    <div class="modal-overlay" id="spotlightModal" style="display:none;">
+        <div class="modal-box">
+            <button class="modal-close-btn" id="closeModalBtn" aria-label="Close modal">&times;</button>
+            <div class="modal-vintage-badge" id="modalBadge" data-en="TONIGHT'S PICK" data-tr="BU GECENİN SEÇİMİ">TONIGHT'S PICK</div>
+            <div class="modal-grid">
+                <div class="modal-left">
+                    <img src="" alt="Spotlight Movie Poster" class="modal-poster" id="modalPoster" onerror="this.src='https://images.unsplash.com/photo-1485846234645-a62644f84728?w=500&auto=format&fit=crop&q=60'">
+                </div>
+                <div class="modal-right">
+                    <span class="modal-rating" id="modalRating">★ 8.8</span>
+                    <h3 class="modal-movie-title" id="modalTitle">Inception</h3>
+                    <div class="modal-meta">
+                        <span class="modal-year" id="modalYear">2010</span>
+                        <span class="divider">•</span>
+                        <span class="modal-genres" id="modalGenres">Sci-Fi, Thriller</span>
+                    </div>
+                    
+                    <!-- Expanded Details (Cast, Crew, Runtime) -->
+                    <div class="modal-rich-details">
+                        <div class="rich-detail-item">
+                            <span class="rich-label" data-en="DIRECTOR" data-tr="YÖNETMEN">DIRECTOR</span>
+                            <span class="rich-val" id="modalDirector">Christopher Nolan</span>
+                        </div>
+                        <div class="rich-detail-item">
+                            <span class="rich-label" data-en="RUNTIME" data-tr="SÜRE">RUNTIME</span>
+                            <span class="rich-val" id="modalRuntime">148 mins</span>
+                        </div>
+                        <div class="rich-detail-item">
+                            <span class="rich-label" data-en="CAST" data-tr="OYUNCULAR">CAST</span>
+                            <span class="rich-val" id="modalCast">Leonardo DiCaprio, Joseph Gordon-Levitt, Elliot Page</span>
+                        </div>
+                    </div>
+
+                    <div class="modal-reason-box">
+                        <span class="reason-label" data-en="CURATOR'S NOTE:" data-tr="KÜRATÖRÜN NOTU:">CURATOR'S NOTE:</span>
+                        <p class="modal-reason" id="modalReason">A mind-bending heist through layers of subconscious dreams...</p>
+                    </div>
+                    <p class="modal-overview" id="modalOverview">A thief who steals corporate secrets through the use of dream-sharing...</p>
+                    
+                    <div class="modal-actions">
+                        <a href="" target="_blank" rel="noopener noreferrer" class="btn btn-primary imdb-btn" id="modalImdbBtn">
+                            <span data-en="View on IMDb" data-tr="IMDb'de Görüntüle">View on IMDb</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TMDb Config Modal -->
+    <div class="modal-overlay" id="configModal" style="display:none;">
+        <div class="modal-box config-box">
+            <button class="modal-close-btn" id="closeConfigBtn" aria-label="Ayarları kapat">&times;</button>
+            <h3 class="config-title" data-en="TMDb API Configuration" data-tr="TMDb API Yapılandırması">TMDb API Configuration</h3>
+            <p class="config-desc" data-en="Moodim queries real-time movies, ratings, and backdrops from The Movie Database. By default, a demo key is active. Insert your personal key below to save it directly to your browser's LocalStorage." data-tr="Moodim, gerçek zamanlı filmleri, puanları ve arka planları The Movie Database'den sorgular. Varsayılan olarak bir demo anahtarı etkindir. Tarayıcınızın Yerel Depolamasına kaydetmek için aşağıya kişisel anahtarınızı girin.">Moodim queries real-time movies, ratings, and backdrops from The Movie Database. By default, a demo key is active. Insert your personal key below to save it directly to your browser's LocalStorage.</p>
+            
+            <div class="config-field">
+                <label for="apiKeyInput" class="config-label" data-en="TMDb v3 API Key" data-tr="TMDb v3 API Anahtarı">TMDb v3 API Key</label>
+                <input type="password" id="apiKeyInput" placeholder="c560bd273e985277c30ae086..." class="config-input">
+            </div>
+
+            <div class="config-status-row">
+                <span class="status-indicator-dot" id="statusDot"></span>
+                <span class="status-text" id="statusText">Active (Default Key)</span>
+            </div>
+
+            <div class="config-actions">
+                <button class="btn btn-secondary" id="resetKeyBtn" data-en="Reset Default" data-tr="Sıfırla">Reset Default</button>
+                <button class="btn btn-primary" id="saveKeyBtn" data-en="Save API Key" data-tr="Anahtarı Kaydet">Save API Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Analog Vintage Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="footer-logo">MOODIM</span>
+                    <span class="footer-tagline" data-en="&ldquo;Watch as you feel.&rdquo;" data-tr="&ldquo;Hissettiğin gibi izle.&rdquo;">"Hissettiğin gibi izle."</span>
+                </div>
+                <div class="footer-meta-block">
+                    <p data-en="Designed for cinema lovers. Archival metadata sourced dynamically via TMDb API. This project does not host, stream, or distribute copyrighted video files." data-tr="Sinemaseverler için tasarlandı. Arşiv üst verileri dinamik olarak TMDb API aracılığıyla sağlanır. Bu proje telif hakkıyla korunan video dosyalarını barındırmaz, yayınlamaz veya dağıtmaz.">Designed for cinema lovers. Archival metadata sourced dynamically via TMDb API. This project does not host, stream, or distribute copyrighted video files.</p>
+                </div>
+                <div class="footer-back-to-top">
+                    <a href="#home" class="back-to-top-link" aria-label="Back to top">
+                        <span class="arrow-up">↑</span>
+                        <span class="label" data-en="TOP" data-tr="YUKARI">TOP</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-sub">
+                <span data-en="© 2026 Moodim Cinema Archives. All Rights Reserved." data-tr="© 2026 Moodim Sinema Arşivleri. Tüm Hakları Saklıdır.">© 2026 Moodim Cinema Archives. All Rights Reserved.</span>
+                <span data-en="SYSTEM STATUS: OPERATIONAL" data-tr="SİSTEM DURUMU: AKTİF">SYSTEM STATUS: OPERATIONAL</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Loop Audio Element for Background Music -->
+    <audio id="bgMusic" src="bg music.mp3" loop></audio>
+
+    <!-- Libraries & Main Scripts -->
+    <script src="movies.js?v=2.1"></script>
+    <script src="app.js?v=2.1"></script>
+</body>
+</html>
